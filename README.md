@@ -1,0 +1,68 @@
+# RAG Workshop
+
+Small learning project with two separate examples:
+
+- A document-retrieval notebook that loads `attention.pdf`, splits it into chunks, embeds the chunks with Hugging Face's `all-MiniLM-L6-v2` model, stores them in a FAISS vector index, and searches for relevant chunks.
+- A Streamlit chatbot that uses the locally running Ollama `gemma2:9b` model.
+
+The notebook demonstrates retrieval; it is not connected to the chatbot app.
+
+## What you'll learn
+
+- Load documents with LangChain.
+- Split long documents into overlapping chunks.
+- Create text embeddings and build a FAISS vector store.
+- Use similarity search to find document chunks relevant to a question.
+- Build a simple Streamlit chat interface with a prompt, Ollama model, and output parser.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `cppQ&A.ipynb` | Document loading, chunking, embeddings, FAISS indexing, and similarity search |
+| `attention.pdf` | PDF used by the notebook |
+| `cppData.txt` | C++ question-and-answer text data |
+| `app.py` | Streamlit chatbot using Ollama and Gemma 2 |
+| `streamlitControlls.py` | Streamlit widgets and CSV-upload example |
+| `requirements.txt` | Python packages for the main examples |
+
+## Setup
+
+From the project directory, create and activate a virtual environment, then install the dependencies:
+
+```powershell
+python -m venv myenv
+.\myenv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+The `myenv/` folder is excluded from Git by `.gitignore`; install the dependencies locally instead of committing the environment.
+
+## Run the document retrieval notebook
+
+Open `cppQ&A.ipynb` in VS Code with Jupyter support. Run the cells from top to bottom, from loading `attention.pdf` through the similarity-search cell. Run the notebook from the project directory so its relative PDF path resolves correctly.
+
+The notebook downloads the `all-MiniLM-L6-v2` embedding model the first time it runs. The FAISS index is created in the notebook session.
+
+## Run the chatbot
+
+Install [Ollama](https://ollama.com/) and make sure it is running. Download the model once:
+
+```powershell
+ollama pull gemma2:9b
+```
+
+Then start the Streamlit app from the project directory:
+
+```powershell
+streamlit run app.py
+```
+
+## Optional Streamlit controls demo
+
+`streamlitControlls.py` includes a CSV upload and uses pandas. Install pandas if needed, then run:
+
+```powershell
+python -m pip install pandas
+streamlit run streamlitControlls.py
+```
