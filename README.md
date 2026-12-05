@@ -28,6 +28,38 @@ The notebook demonstrates retrieval; it is not connected to the chatbot app.
 | `streamlitControlls.py` | Streamlit widgets and CSV-upload example |
 | `requirements.txt` | Python packages for the main examples |
 
+## Machine-learning and regression examples
+
+The repository also contains linear and polynomial regression exercises:
+
+| File | Purpose / data |
+| --- | --- |
+| `Linearreggration.py` | Streamlit simple linear regression; upload a CSV with `YearsExperience` and `Salary` columns |
+| `polynominalregrattion.py` | Streamlit polynomial regression; upload a CSV with `X` and `Y` columns |
+| `simpleLinearreggration.ipynb` | Simple linear regression using `Salary_Data.csv` |
+| `simpleLinearreggration1.ipynb` | Student-score regression using `student_scores.csv` |
+| `multipleLinearreggration.ipynb` | Multiple linear regression using `50_Startups.csv` |
+| `Polynomialregression.ipynb` | Polynomial regression using `Position_Salaries.csv` |
+| `Polynomialregression2.ipynb` | Polynomial regression using `ice_cream_sales_polynomial_dataset.csv` |
+
+Run either interactive regression app from the project directory:
+
+```powershell
+streamlit run Linearreggration.py
+streamlit run polynominalregrattion.py
+```
+
+Each app prompts for a CSV upload and checks that its required columns are present. To run the notebook exercises, open the relevant notebook in VS Code with Jupyter support and execute its cells in order. The CSV examples are included except `Churn_Modelling.csv`, which contains customer names and IDs; provide an authorized local copy when running the preprocessing notebook.
+
+## C++ question-answer app
+
+`cppApp.py` builds a local FAISS search index from `cppData.txt` and answers questions with Ollama's `gemma2:9b` model. Make sure Ollama is running and the model has been pulled, then start the app:
+
+```powershell
+ollama pull gemma2:9b
+streamlit run cppApp.py
+```
+
 ## Setup
 
 From the project directory, create and activate a virtual environment, then install the dependencies:
@@ -41,12 +73,6 @@ python -m pip install -r requirements.txt
 The `myenv/` folder is excluded from Git by `.gitignore`; install the dependencies locally instead of committing the environment.
 
 ## Run the data-preprocessing notebook
-
-Install scikit-learn if it is not already available in the active environment:
-
-```powershell
-python -m pip install scikit-learn
-```
 
 Place an authorized copy of `Churn_Modelling.csv` in the project directory. The dataset is not included in this repository because it contains customer names and IDs. Open `dataPreprocessing.ipynb` in VS Code with Jupyter support and run the cells from top to bottom. The notebook removes identifier columns, one-hot encodes `Geography` and `Gender`, creates training and test sets, and standardizes the numeric features.
 

@@ -10,3 +10,4 @@ pypdf
 numpy
 pandas
 matplotlib
+scikit-learn
