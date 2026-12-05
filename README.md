@@ -41,6 +41,7 @@ The repository also contains linear and polynomial regression exercises:
 | `multipleLinearreggration.ipynb` | Multiple linear regression using `50_Startups.csv` |
 | `Polynomialregression.ipynb` | Polynomial regression using `Position_Salaries.csv` |
 | `Polynomialregression2.ipynb` | Polynomial regression using `ice_cream_sales_polynomial_dataset.csv` |
+| `k_nearest_neighbor.ipynb` | K-NN classifier using `Age` and `EstimatedSalary` to predict `Purchased` from `Social_Network_Ads.csv` |
 
 Run either interactive regression app from the project directory:
 
