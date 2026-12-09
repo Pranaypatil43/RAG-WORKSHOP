@@ -1,69 +1,20 @@
-# RAG Workshop
+# Python, Machine Learning, and RAG Workshop
 
-Small learning project with independent examples:
-
-- A document-retrieval notebook that loads `attention.pdf`, splits it into chunks, embeds the chunks with Hugging Face's `all-MiniLM-L6-v2` model, stores them in a FAISS vector index, and searches for relevant chunks.
-- A Streamlit chatbot that uses the locally running Ollama `gemma2:9b` model.
-- A data-preprocessing notebook that prepares the Bank Customer Churn dataset for machine learning.
-
-The notebook demonstrates retrieval; it is not connected to the chatbot app.
+A collection of beginner-friendly Python notebooks and small Streamlit apps. The exercises cover data analysis, data preprocessing, supervised machine learning, natural-language processing, and retrieval-augmented generation (RAG).
 
 ## What you'll learn
 
-- Load documents with LangChain.
-- Split long documents into overlapping chunks.
-- Create text embeddings and build a FAISS vector store.
-- Use similarity search to find document chunks relevant to a question.
-- Build a simple Streamlit chat interface with a prompt, Ollama model, and output parser.
+- Use **NumPy**, **pandas**, and **Matplotlib** to load, inspect, calculate, and visualize data.
+- Prepare data for machine learning: select features, encode categories, split training and test sets, and scale numeric values.
+- Train and evaluate regression and classification models with scikit-learn.
+- Process text with **NLTK** (cleaning, tokenizing, stopword removal, and lemmatization), create binary bag-of-words features, and classify review sentiment.
+- Build interactive **Streamlit** apps, including CSV upload, model training, and predictions.
+- Load a PDF, split it into chunks, create embeddings, and retrieve relevant chunks with **FAISS**.
+- Connect a local **Ollama** model to a Streamlit chat interface.
 
-## Project files
+## Getting started
 
-| File | Purpose |
-| --- | --- |
-| `cppQ&A.ipynb` | Document loading, chunking, embeddings, FAISS indexing, and similarity search |
-| `attention.pdf` | PDF used by the notebook |
-| `dataPreprocessing.ipynb` | Churn dataset preprocessing, categorical encoding, train/test split, and feature scaling |
-| `cppData.txt` | C++ question-and-answer text data |
-| `app.py` | Streamlit chatbot using Ollama and Gemma 2 |
-| `streamlitControlls.py` | Streamlit widgets and CSV-upload example |
-| `requirements.txt` | Python packages for the main examples |
-
-## Machine-learning and regression examples
-
-The repository also contains linear and polynomial regression exercises:
-
-| File | Purpose / data |
-| --- | --- |
-| `Linearreggration.py` | Streamlit simple linear regression; upload a CSV with `YearsExperience` and `Salary` columns |
-| `polynominalregrattion.py` | Streamlit polynomial regression; upload a CSV with `X` and `Y` columns |
-| `simpleLinearreggration.ipynb` | Simple linear regression using `Salary_Data.csv` |
-| `simpleLinearreggration1.ipynb` | Student-score regression using `student_scores.csv` |
-| `multipleLinearreggration.ipynb` | Multiple linear regression using `50_Startups.csv` |
-| `Polynomialregression.ipynb` | Polynomial regression using `Position_Salaries.csv` |
-| `Polynomialregression2.ipynb` | Polynomial regression using `ice_cream_sales_polynomial_dataset.csv` |
-| `k_nearest_neighbor.ipynb` | K-NN classifier using `Age` and `EstimatedSalary` to predict `Purchased` from `Social_Network_Ads.csv` |
-
-Run either interactive regression app from the project directory:
-
-```powershell
-streamlit run Linearreggration.py
-streamlit run polynominalregrattion.py
-```
-
-Each app prompts for a CSV upload and checks that its required columns are present. To run the notebook exercises, open the relevant notebook in VS Code with Jupyter support and execute its cells in order. The CSV examples are included except `Churn_Modelling.csv`, which contains customer names and IDs; provide an authorized local copy when running the preprocessing notebook.
-
-## C++ question-answer app
-
-`cppApp.py` builds a local FAISS search index from `cppData.txt` and answers questions with Ollama's `gemma2:9b` model. Make sure Ollama is running and the model has been pulled, then start the app:
-
-```powershell
-ollama pull gemma2:9b
-streamlit run cppApp.py
-```
-
-## Setup
-
-From the project directory, create and activate a virtual environment, then install the dependencies:
+Use Python 3.10 or later. From the project directory, create a virtual environment and install the dependencies:
 
 ```powershell
 python -m venv myenv
@@ -71,37 +22,84 @@ python -m venv myenv
 python -m pip install -r requirements.txt
 ```
 
-The `myenv/` folder is excluded from Git by `.gitignore`; install the dependencies locally instead of committing the environment.
+Open notebooks in VS Code with the Jupyter extension (or another Jupyter environment) and run their cells in order. Run Streamlit apps from the project directory so relative file paths work.
 
-## Run the data-preprocessing notebook
+## Learning exercises
 
-Place an authorized copy of `Churn_Modelling.csv` in the project directory. The dataset is not included in this repository because it contains customer names and IDs. Open `dataPreprocessing.ipynb` in VS Code with Jupyter support and run the cells from top to bottom. The notebook removes identifier columns, one-hot encodes `Geography` and `Gender`, creates training and test sets, and standardizes the numeric features.
+### Python data analysis
 
-## Run the document retrieval notebook
+| File | What it covers |
+| --- | --- |
+| `numpyPractice.ipynb` | NumPy arrays and calculations |
+| `pandasM.ipynb` | Reading and working with tabular data using pandas |
+| `matplotlib.ipynb` | Plotting and visualizing data |
+| `DataPractice.ipynb` | NumPy and pandas exercises using the mall customer dataset |
+| `Mall_Customers.csv` | Small dataset used by `DataPractice.ipynb` |
 
-Open `cppQ&A.ipynb` in VS Code with Jupyter support. Run the cells from top to bottom, from loading `attention.pdf` through the similarity-search cell. Run the notebook from the project directory so its relative PDF path resolves correctly.
+### Data preprocessing and machine learning
 
-The notebook downloads the `all-MiniLM-L6-v2` embedding model the first time it runs. The FAISS index is created in the notebook session.
+| File | What it covers |
+| --- | --- |
+| `dataPreprocessing.ipynb` | Preparing customer churn data, including category encoding, train/test splitting, and feature scaling |
+| `simpleLinearreggration.ipynb` | Simple linear regression with `Salary_Data.csv` |
+| `simpleLinearreggration1.ipynb` | Student-score regression with `student_scores.csv` |
+| `multipleLinearreggration.ipynb` | Multiple linear regression with `50_Startups.csv` |
+| `Polynomialregression.ipynb` | Polynomial regression with `Position_Salaries.csv` |
+| `Polynomialregression2.ipynb` | Polynomial regression with an ice-cream sales dataset |
+| `k_nearest_neighbor.ipynb` | K-nearest-neighbors classification with `Social_Network_Ads.csv` |
+| `Linearreggration.py` | Streamlit simple linear regression demo; expects `YearsExperience` and `Salary` columns |
+| `polynominalregrattion.py` | Streamlit polynomial regression demo; expects `X` and `Y` columns |
 
-## Run the chatbot
+Run the interactive regression demos:
 
-Install [Ollama](https://ollama.com/) and make sure it is running. Download the model once:
+```powershell
+streamlit run Linearreggration.py
+streamlit run polynominalregrattion.py
+```
+
+### Natural-language processing and sentiment analysis
+
+`nltk.ipynb` introduces text processing with NLTK. `sentimentAnalysis.ipynb` demonstrates review preprocessing, binary bag-of-words features with `CountVectorizer`, and sentiment labels.
+
+`SementaticAnalysis.py` is a Streamlit sentiment-analysis app. Start it with:
+
+```powershell
+streamlit run SementaticAnalysis.py
+```
+
+Upload a CSV containing `review` and `sentiment` columns, train the classifier, review its evaluation metrics, and try a custom review. The notebook and app expect an IMDb review CSV named `IMDB Dataset.csv`; that large dataset is intentionally kept local and is not included in this repository.
+
+### Document retrieval and local chat
+
+`cppQ&A.ipynb` loads `attention.pdf`, splits the document into overlapping chunks, embeds them with Hugging Face's `all-MiniLM-L6-v2`, stores them in a FAISS index, and searches for relevant chunks. The notebook demonstrates retrieval; it is separate from the chat apps.
+
+`app.py` provides a Streamlit chat interface using Ollama and the `gemma2:9b` model. `cppApp.py` creates a local FAISS search index from `cppData.txt` and uses the same Ollama model to answer questions.
+
+Install and start [Ollama](https://ollama.com/), then download the model:
 
 ```powershell
 ollama pull gemma2:9b
 ```
 
-Then start the Streamlit app from the project directory:
+Start either chat app:
 
 ```powershell
 streamlit run app.py
+streamlit run cppApp.py
 ```
 
-## Optional Streamlit controls demo
+The first run of the document-retrieval notebook may download the embedding model. Run it from the project directory so it can find `attention.pdf`.
 
-`streamlitControlls.py` includes a CSV upload and uses pandas. Install pandas if needed, then run:
+### Streamlit controls
+
+`streamlitControlls.py` demonstrates Streamlit widgets and CSV upload:
 
 ```powershell
-python -m pip install pandas
 streamlit run streamlitControlls.py
 ```
+
+## Data files and privacy
+
+Some exercises use the CSV files included in the repository. `Churn_Modelling.csv` is not included because it contains customer names and IDs; use an authorized local copy for `dataPreprocessing.ipynb`. `IMDB Dataset.csv` is also kept local because of its size and review content. Do not commit datasets containing personal information or data you do not have permission to redistribute.
+
+The `myenv/` virtual environment is excluded from Git. Install packages locally using `requirements.txt`.

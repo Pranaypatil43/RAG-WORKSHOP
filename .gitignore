@@ -1,2 +1,10 @@
 myenv/
 __pycache__/
+
+# Local datasets that should not be published
+Churn_Modelling.csv
+IMDB Dataset.csv
+Test.csv
+
+# Duplicate notebook copy
+sentimentAnalysis - Copy.ipynb
